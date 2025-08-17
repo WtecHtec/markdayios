@@ -42,7 +42,7 @@ struct ContentView: View {
                 VStack {
                     // 标题区域
                     HStack {
-                        Text("Markday")
+                        Text("Mark")
                             .font(.largeTitle)
                             .fontWeight(.bold)
                             .foregroundColor(goldColor) // 标题改为金色
@@ -69,9 +69,46 @@ struct ContentView: View {
                     // 卡片区域
                     ZStack {
                       
-                        
+                         if cards.isEmpty {
+                            // 兜底页面 - 当没有卡片时显示
+                            VStack(spacing: 20) {
+                                Image(systemName: "plus.circle")
+                                    .font(.system(size: 70))
+                                    .foregroundColor(goldColor)
+                                    .opacity(0.8)
+                                    .shadow(color: goldColor.opacity(0.5), radius: 10)
+                                
+                                Text("还没有目标")
+                                    .font(.title2)
+                                    .fontWeight(.medium)
+                                    .foregroundColor(goldColor)
+                                
+                                Text("点击右上角加号添加你的第一个目标")
+                                    .font(.body)
+                                    .foregroundColor(darkGoldColor)
+                                    .multilineTextAlignment(.center)
+                                    .padding(.horizontal, 40)
+                                
+                                Button(action: {
+                                    showAddTargetSheet = true
+                                }) {
+                                    Text("添加目标")
+                                        .font(.headline)
+                                        .foregroundColor(blackColor)
+                                        .padding(.vertical, 12)
+                                        .padding(.horizontal, 30)
+                                        .background(goldColor)
+                                        .cornerRadius(25)
+                                        .shadow(color: goldColor.opacity(0.5), radius: 5)
+                                }
+                                .padding(.top, 20)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(30)
+                        } else {
                         // 卡片轮播
                         CarouselView(items: cards, selectedIndex: $selectedCardIndex, longPressActive: $longPressActive, isDragging: $isDragging, dragOffset: $dragOffset, navigateToNextScreen: $dragToNextScreen, goldColor: goldColor , darkGrayColor: darkGrayColor)
+                        }
                     }
                     .zIndex(1) // 设置卡片区域的层级
                     
@@ -210,7 +247,7 @@ struct ContentView: View {
         NavigationStack {
             ZStack {
                 // 黑色背景
-                Color.black.edgesIgnoringSafeArea(.all)
+                Color.black.ignoresSafeArea()
                 
                 VStack(spacing: 20) {
                     // 自定义文本输入框
@@ -223,13 +260,16 @@ struct ContentView: View {
                         TextField("", text: $newTargetContent)
                             .padding()
                             .background(darkGrayColor)
-                            .cornerRadius(10)
+                            
                             .overlay(
                                 RoundedRectangle(cornerRadius: 10)
                                     .stroke(goldColor, lineWidth: 1)
                             )
                             .foregroundColor(goldColor)
                             .accentColor(goldColor) // 光标颜色
+                               .autocorrectionDisabled(true) // 禁用自动更正
+                                .keyboardType(.default) // 明确指定键盘类型
+                    
                     }
                     .padding(.horizontal)
                     
@@ -257,6 +297,8 @@ struct ContentView: View {
                     .foregroundColor(newTargetContent.isEmpty ? darkGoldColor.opacity(0.5) : goldColor)
                 }
             }
+             // 添加这个修饰符来优化sheet的性能
+            .interactiveDismissDisabled()
         }
     }
 
