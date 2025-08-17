@@ -21,6 +21,8 @@ struct ContentView: View {
     @State private var dragToNextScreen = false
     
     @State private var dragToNexting = false
+
+    
     // 示例卡片数据
     // let cards = ["习惯1", "习惯2", "习惯3", "习惯4", "习惯5"]
     
@@ -66,14 +68,7 @@ struct ContentView: View {
                     
                     // 卡片区域
                     ZStack {
-                        // 中间矩形边框 - 修改为金色边框和阴影
-                        RoundedRectangle(cornerRadius: 15)
-                            .stroke(lineWidth: 2)
-                            .frame(width: 260, height: 360)
-                            .foregroundColor(goldColor.opacity(0.3)) // 边框改为金色
-                            .shadow(color: goldColor, radius: 10) // 阴影改为金色
-                            // .animation(.easeInOut, value: longPressActive)
-                            .zIndex(-1) // 设置卡片区域的层级
+                      
                         
                         // 卡片轮播
                         CarouselView(items: cards, selectedIndex: $selectedCardIndex, longPressActive: $longPressActive, isDragging: $isDragging, dragOffset: $dragOffset, navigateToNextScreen: $dragToNextScreen, goldColor: goldColor , darkGrayColor: darkGrayColor)
@@ -86,44 +81,37 @@ struct ContentView: View {
                     VStack {
                         // 底部交互区域
                         ZStack {
-                            // 1. 最上方阴影线条 - 增强默认阴影效果
+                          
                         
+                          
                             
-                            // 2. 居中胶囊发光体 - 增强默认发光效果
-                            Capsule()
-                                .frame(width: 268, height: 40) // 与卡片宽度一致的胶囊
-                                .foregroundColor(goldColor.opacity(0.1)) // 改为金色
-                                .background(
-                                    Capsule()
-                                        .fill(Material.ultraThinMaterial) // 添加毛玻璃效果
-                                        .environment(\.colorScheme, .dark) // 确保在深色模式下效果更好
-                                )
-                                .shadow(color: goldColor, radius: 8) // 增强默认阴影效果
-                                .shadow(color: goldColor.opacity(0.6), radius: 12) // 添加第二层阴影增强发光效果
-                                .shadow(color: goldColor.opacity(min(0.8, 0.2 + max(0, dragOffset) / 100.0)), 
-                                        radius: min(20, 5 + max(0, dragOffset) / 10))
-                                .animation(.spring(response: 0.3), value: dragOffset)
-                                .offset(y: -20) // 将线条放在胶囊上方
+
+                        
+                            // 发光体
+                          
+
+
+                           
+  // 1. 最上方阴影线条 - 增强默认阴影效果
+                             Rectangle()
+                               .edgesIgnoringSafeArea([.horizontal])
+                                .frame(height: 1)
+                                .foregroundColor(goldColor)
+                                .blur(radius: 0.5) // 减小模糊半径
+                                .shadow(color: goldColor.opacity(min(0.8, 0.2 + max(0, dragOffset) / 80.0)), radius: min(3, 1 + max(0, dragOffset) / 10))
+                                .animation(.spring(response: 0.3, dampingFraction: 0.7), value: dragOffset)
+                                .offset(y: -30) // 随拖拽微微下移
+
+
+                                 Rectangle()
+                               .edgesIgnoringSafeArea([.horizontal])
+                                .frame(height: 1)
+                                .foregroundColor(goldColor)
+                                .blur(radius: 3) // 减小模糊半径
+                                .shadow(color: goldColor.opacity(min(0.8, 0.2 + max(0, dragOffset) / 80.0)), radius: min(3, 1 + max(0, dragOffset) / 10))
+                                .animation(.spring(response: 0.3, dampingFraction: 0.7), value: dragOffset)
+                                .offset(y: -30) // 随拖拽微微下移
                             
-                            // 胶囊内部渐变效果 - 随拖拽增强
-                            Capsule()
-                                .frame(width: 268, height: 40)
-                                .foregroundColor(Color.clear)
-                                .background(
-                                    LinearGradient(
-                                        gradient: Gradient(colors: [
-                                            goldColor.opacity(min(0.7, 0.1 + max(0, dragOffset) / 100.0)),
-                                            goldColor.opacity(min(0.4, 0.05 + max(0, dragOffset) / 150.0)),
-                                            goldColor.opacity(min(0.2, 0.02 + max(0, dragOffset) / 200.0))
-                                        ]),
-                                        startPoint: .bottom,
-                                        endPoint: .top
-                                    )
-                                )
-                                .clipShape(Capsule())
-                                .blur(radius: 4)
-                                .animation(.spring(response: 0.3), value: dragOffset)
-                                .offset(y: -20) // 将线条放在胶囊上方
                             
                             // 3. 底部中心点和拉长线条
                             HStack(spacing: 0) {
@@ -136,13 +124,13 @@ struct ContentView: View {
                                     .cornerRadius(3)
                                 
                                 // 中心点 - 随拖拽距离增加亮度和发光效果
-                                Circle()
-                                    .frame(width: 3, height: 6)
-                                    .foregroundColor(goldColor) // 改为金色
-                                    .shadow(color: goldColor, radius: min(20, 8 + max(0, dragOffset) / 10)) // 改为金色阴影
-                                    .animation(.spring(response: 0.3), value: dragOffset)
-                                    .opacity(isDragging && max(0, dragOffset) > 1 ? 1.0 : 0.0) // 只在拖拽时显示
-                                    .offset(y: 0) // 将中心点放在胶囊底部
+                                // Circle()
+                                //     .frame(width: 6, height: 6)
+                                //     .foregroundColor(goldColor) // 改为金色
+                                //     .shadow(color: goldColor, radius: min(20, 8 + max(0, dragOffset) / 10)) // 改为金色阴影
+                                //     .animation(.spring(response: 0.3), value: dragOffset)
+                                //     .opacity(isDragging && max(0, dragOffset) > 1 ? 1.0 : 0.0) // 只在拖拽时显示
+                                //     .offset(y: 0) // 将中心点放在胶囊底部
                                    
                                 
                                 // 右侧线条 - 长度随拖拽距离变化
@@ -153,7 +141,7 @@ struct ContentView: View {
                                     .animation(.spring(response: 0.3), value: dragOffset)
                                     .cornerRadius(3)
                             }
-                            .offset(y: 0) // 将线条放在胶囊底部
+                            .offset(y: -30) // 将线条放在胶囊底部
                             // 整体发光效果随拖拽距离增强
                             .shadow(color: goldColor.opacity(min(0.9, 0.3 + max(0, dragOffset) / 200.0)),
                                     radius: min(25, 10 + max(0, dragOffset) / 15))
@@ -163,7 +151,7 @@ struct ContentView: View {
                         Text("试试长按拖到这里")
                             .font(.headline)
                             .foregroundColor(darkGoldColor) // 改为暗金色
-                            .padding(.top, 20)
+                            .padding(.top, 10)
                     }
                     .padding(.bottom, 44)
                     .frame(maxWidth: .infinity) // 设置固定高度并拉伸宽度
@@ -548,6 +536,13 @@ struct CardView: View {
         .frame(width: 230, height: 330)
     }
 }
+
+
+
+
+
+
+
 
 
 
