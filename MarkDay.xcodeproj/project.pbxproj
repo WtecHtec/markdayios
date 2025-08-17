@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		193DFC582E51ABE200D6538E /* ConfettiSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 193DFC572E51ABE200D6538E /* ConfettiSwiftUI */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		193DFC422E51583600D6538E /* MarkDay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkDay.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +27,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				193DFC582E51ABE200D6538E /* ConfettiSwiftUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +70,7 @@
 			);
 			name = MarkDay;
 			packageProductDependencies = (
+				193DFC572E51ABE200D6538E /* ConfettiSwiftUI */,
 			);
 			productName = MarkDay;
 			productReference = 193DFC422E51583600D6538E /* MarkDay.app */;
@@ -94,6 +100,9 @@
 			);
 			mainGroup = 193DFC392E51583600D6538E;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				193DFC562E51ABE200D6538E /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 193DFC432E51583600D6538E /* Products */;
 			projectDirPath = "";
@@ -324,6 +333,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		193DFC562E51ABE200D6538E /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/simibac/ConfettiSwiftUI.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		193DFC572E51ABE200D6538E /* ConfettiSwiftUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 193DFC562E51ABE200D6538E /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */;
+			productName = ConfettiSwiftUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 193DFC3A2E51583600D6538E /* Project object */;
 }
