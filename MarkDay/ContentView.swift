@@ -204,10 +204,15 @@ struct ContentView: View {
                 }
             }
             .onChange(of: dragToNextScreen, { oldValue, newValue in
-                if (dragToNextScreen && cards.count > 0 && dragToNexting == false) {
+                print("dragToNexting::: 0", self.dragToNexting, oldValue, newValue)
+                if (newValue == true && cards.count > 0 && self.dragToNexting == false) {
+                    print("dragToNexting::: 1", self.dragToNexting, oldValue, newValue)
+                    self.dragToNexting = true
                     checkAndNavigate(for: cards[selectedCardIndex])
-                    dragToNextScreen = false
-                    dragToNexting = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                     
+                         dragToNextScreen = false
+                     }
                 }
                
             })
@@ -313,7 +318,6 @@ struct ContentView: View {
     
     // 检查当前日期是否已打卡并导航
        private func checkAndNavigate(for target: Target) {
-           dragToNexting = true
            let dataManager = DataManager()
            let todayCheckIns = dataManager.fetchCheckIns(byDate: Date(), context: modelContext)
            
@@ -336,12 +340,12 @@ struct ContentView: View {
                try? modelContext.save() // 添加显式保存
                navigateToNextScreen = true
            }
-           DispatchQueue.main.async {
-               Timer.scheduledTimer(withTimeInterval: 2, repeats: false) { _ in
-                   dragToNexting = false
-                   dragToNextScreen = false
-               }
-           }
+           
+           DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                dragToNexting = false
+//                dragToNextScreen = false
+            }
+           
           
        }
 }
@@ -366,8 +370,8 @@ struct CarouselView: View {
     @State private var offset: CGFloat = 0
     @State private var debounceTimer: Timer? = nil
     // 卡片间距参数
-    private let cardSpacing: CGFloat = 300 // 增加间距
-    private let arcFactor: CGFloat = 0.2 // 控制弧度
+    private let cardSpacing: CGFloat = 360 // 增加间距
+    private let arcFactor: CGFloat = 0.1 // 控制弧度
     
     // 卡片高度常量，用于计算拖拽阈值
     private let cardHeight: CGFloat = 350
